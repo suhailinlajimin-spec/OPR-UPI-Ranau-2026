@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sistem Laporan Mudah OPR UPI Ranau 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <h2>Tulis Laporan Anda</h2>
+    
+    <!-- Bahagian Laporan -->
+    <div id="kawasanLaporan" style="padding: 20px; border: 1px solid #ccc; width: 400px;">
+        <h3 contenteditable="true">Tajuk: Klik untuk tukar</h3>
+        <p contenteditable="true">Tulis isi laporan anda di sini...</p>
+    </div>
+
+    <br>
+    <button onclick="downloadPDF()">Download PDF</button>
+    <button onclick="downloadJPG()">Download JPG</button>
+
+    <script>
+        // Fungsi untuk PDF
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const element = document.getElementById('kawasanLaporan');
+            
+            doc.html(element, {
+                callback: function(doc) { doc.save('laporan.pdf'); },
+                x: 10, y: 10, width: 180, windowWidth: 400
+            });
+        }
+
+        // Fungsi untuk JPG
+        function downloadJPG() {
+            html2canvas(document.getElementById('kawasanLaporan')).then(canvas => {
+                let link = document.createElement('a');
+                link.download = 'laporan.jpg';
+                link.href = canvas.toDataURL('image/jpeg');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
